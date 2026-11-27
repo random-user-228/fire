@@ -1,13 +1,13 @@
 'use client';
-import { useSearchParams } from "next/navigation";
-import PdfViewer from "../components/pdfviewer";
-export default function Open() {
-  const searchParams = useSearchParams();
-  const url = searchParams.get("path") || "";
-  const urll = `/books/${url}.pdf`;
-  return (
-    <>
-      <PdfViewer url={urll} /> 
 
-    </>
-)}
+import { PDFViewer } from '@embedpdf/viewer-react';
+
+export default function PdfViewer({ url }: { url: string }) {
+  return (
+    <div className="w-full h-screen">
+      <PDFViewer
+        src={url}
+      />
+    </div>
+  );
+}
