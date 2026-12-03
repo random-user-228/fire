@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function Open() {
+function Open() {
     const containerRef = useRef<HTMLDivElement>(null);
     const searchParams = useSearchParams();
 
@@ -44,5 +44,13 @@ export default function Open() {
             ref={containerRef}
             style={{ height: "100dvh", width: "100%" }}
         />
+    );
+}
+
+export default function Page() {
+    return (
+        <Suspense fallback={<div>Завантаження...</div>}>
+            <Open />
+        </Suspense>
     );
 }
