@@ -16,10 +16,13 @@ function OpenPDF() {
   if (!path) return null
 
   return (
+    <div className="pdf-viewer fixed inset-0">
     <PDFViewer
       src={`/books/${path}.pdf`}
       style={{ width: '100%', height: '100dvh' }}
+      
     />
+    </div>
   )
 }
 

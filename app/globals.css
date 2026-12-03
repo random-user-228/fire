@@ -1,8 +1,8 @@
 @import "tailwindcss";
-html{
-  scrollbar-gutter: stable;
+html:has(.pdf-viewer) {
+    scrollbar-gutter: auto;
+    overflow: hidden;
 }
-
 .calendar-wrap { max-width: 720px; margin: 0 auto; }
 
 .react-calendar {
